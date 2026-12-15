@@ -59,9 +59,9 @@ set(KEA_TEST_TYPES uint8_t int8_t uint16_t int16_t uint32_t int32_t uint64_t int
 # make sure we can get to our TransformVersion code
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
-include(CMakeDependentOption)
 # CMake global option valiable
 option (BUILD_SHARED_LIBS "Build shared library" ON)
+option (LIBKEA_WITH_GDAL "Build the .kea GDAL driver" OFF)
 
 # FindHDF5 feature
 # -------------------
@@ -108,9 +108,6 @@ find_package(HighFive 3 REQUIRED)
 
 # required to get compilation on Windows
 find_package(Threads)
-# Needed for dependent option below
-find_package(GDAL CONFIG)
-cmake_dependent_option(LIBKEA_WITH_GDAL  "Choose if .kea GDAL driver should be built" OFF "GDAL_FOUND" OFF)
 ###############################################################################
 
 # Code to change HDF5_LIBRARIES (from FindHDF5.cmake) into a form
